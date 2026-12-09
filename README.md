@@ -30,15 +30,17 @@ compares 12 runs with 12 runs, with a lesion-level bootstrap and a 3-way ANOVA.
 
 ### Results
 
-Balanced accuracy (mean of 3 seeds where it applies):
+Balanced accuracy (mean of 3 seeds for the factorial rows):
 
-| Model | Internal test (1,502 images) | ISIC 2018 test (1,511 images) |
-|---|---|---|
-| Majority class | 0.143 | 0.143 |
-| Best hand-crafted baseline (color + texture features, logistic regression) | 0.555 | 0.504 |
-| ResNet-18 baseline, configuration 000 | 0.686 | 0.640 |
-| Best factorial configuration selected on validation, 111 | 0.721 | 0.694 |
-| **Final released model** (below) | **0.791** | **0.772** |
+| Model | Input | Internal test (1,502 images) | ISIC 2018 test (1,511 images) |
+|---|---|---|---|
+| Majority class | – | 0.143 | 0.143 |
+| Best hand-crafted baseline (color + texture features, logistic regression) | – | 0.555 | 0.504 |
+| ResNet-18 baseline, configuration 000 | 128 px | 0.686 | 0.640 |
+| Factorial configuration selected on validation, 111 | 128 px | 0.721 | 0.694 |
+| ResNet-18 baseline, configuration 000 | 224 px | 0.682 | 0.672 |
+| Factorial configuration selected on validation, 110 | 224 px | 0.746 | 0.757 |
+| **Final released model** (below) | 224 px | **0.791** | **0.772** |
 
 Main effects on BMA (points, 12 runs vs 12 runs, lesion-level bootstrap):
 
@@ -48,9 +50,11 @@ Main effects on BMA (points, 12 runs vs 12 runs, lesion-level bootstrap):
 | B, metadata fusion | +0.1 (n.s.) | −0.2 (n.s.) |
 | C, color constancy | −1.5 (n.s.) | +0.2 (n.s.) |
 
-No interaction is significant, and the same pattern holds when the whole factorial is rerun at 224 px.
-Logit adjustment helps the rarest classes and melanoma most (dermatofibroma recall +15.5 points; melanomas
-called nevus fall from 32% to 13%), at the cost of precision on those classes. Metadata adds nothing on average,
+No interaction is significant at 128 px (3-way ANOVA on test BMA, all p ≥ 0.24). When the whole factorial is
+rerun at 224 px the three main effects keep their direction (A: +6.4 points), and one interaction, A × B, reaches
+p = 0.03 on the internal test set only (p = 0.74 on ISIC 2018). Pooled over both test sets, logit adjustment helps
+the rarest classes and melanoma most (dermatofibroma recall +15.5 points; the share of melanomas called nevus falls
+from 32% in 000 to 15% with A alone and 13% in 111), at the cost of precision on those classes. Metadata adds nothing on average,
 and the age field lowers melanoma recall for patients under 50. The figures are in
 [`results/figures/`](results/figures), e.g. `main_ablation.png`, `main_effects.png`, `fb_gain_vs_frequency.png`.
 
@@ -58,8 +62,10 @@ and the age field lowers melanoma recall for patients under 50. The figures are 
 factorial configuration: three plain cross-entropy ResNet-18s (configuration 000) at 224 px, seeds 0, 1, 2; their
 softmax outputs are averaged, the log training prior is subtracted (logit adjustment after training), and a
 temperature fitted on the validation set calibrates the probabilities. It reaches BMA 0.791 on the internal
-test set and 0.772 on ISIC 2018, with calibration error (ECE) 0.016 (test) and 0.032 (ISIC 2018), and clears the
-proposal's target (BMA ≥ 0.72) on both test sets.
+test set and 0.772 on ISIC 2018, with calibration error (ECE) 0.016 and 0.032 (the released checkpoint
+re-evaluated, `results/final_eval.json`), and clears the proposal's target (BMA ≥ 0.72) on both test sets. At the
+same 224 px input it is 4.5 points above the best factorial configuration on the internal test set and 1.5 points
+above it on ISIC 2018.
 
 ## Repository structure
 
@@ -83,6 +89,8 @@ demo/
   demo.ipynb         the same demo as a notebook, with outputs
   samples/           14 test-split images (2 per diagnosis) + labels.csv
 results/             all results of the study (JSON, tables, figures, per-run predictions) + demo outputs
+  report_tables_*.md text snapshots of the summary tables printed at the end of the original GPU runs
+                     (kept for reference; `analyze` rebuilds the tables in results/tables/ instead)
 ```
 
 ## Setup
@@ -152,8 +160,8 @@ correct: 10 / 14 labelled images (71%)
 wrote results/demo/predictions.csv, results/demo/predictions.png, results/demo/summary.txt
 ```
 
-`results/demo/predictions.png` shows every sample with its predicted probabilities (green title: correct,
-red: wrong):
+`results/demo/predictions.png` shows every sample with its predicted probabilities (the predicted class's bar
+is green when the prediction is correct; the bar and the title are red when it is wrong):
 
 ![Demo output](results/demo/predictions.png)
 
@@ -198,20 +206,26 @@ In short:
 | Seeds | 0, 1, 2 per configuration; split seed 42 (lesion-grouped, stratified 70 / 15 / 15) |
 | Final model | configuration 000 at 224 px, seeds 0–2, averaged; log prior subtracted; temperature fitted on validation |
 
-**Commands.** Each stage skips work that already exists in `results/`.
+**Commands.** A training run is skipped only when both its result (`results/runs/<run>.json`) and its weights
+(`checkpoints/runs/<run>.pt`) exist. The weights are not in the repository, so on a fresh clone `train`, `study`,
+`followup` and `build-final` retrain (and overwrite the saved results), while `analyze` only reads them. To keep
+the shipped results untouched, give the commands a new folder, e.g.
+`python src/main.py --results-dir results_new prepare` and then `... --results-dir results_new build-final`.
 
 ```bash
 python src/main.py prepare        # download HAM10000 + ISIC 2018 test (about 3 GB) from Harvard Dataverse,
                                   # make the lesion-grouped split and the image caches (a few minutes)
 python src/main.py build-final    # train the 3 final models, save the checkpoint, evaluate it
-                                  # (about 11 min on a Colab T4)
-python src/main.py evaluate       # evaluate a checkpoint on validation / test / ISIC 2018
+                                  # (about 8 min on a Colab T4, 7 of them training)
+python src/main.py evaluate       # evaluate the checkpoint (downloaded if missing) on val / test / ISIC 2018
 python src/main.py train --config 101 --seed 0    # train one configuration of the factorial
 python src/main.py study          # the full study: EDA, baselines, tuning, 24-run factorial, E2-E5, 224 px
-                                  # rerun, Grad-CAM, statistics (about 1.5 h on an NVIDIA L4)
+                                  # rerun, Grad-CAM, statistics (about 80 min on an NVIDIA L4)
 python src/main.py followup       # follow-up experiments: per-class gains, input probes, improvements
-python src/main.py analyze        # rebuild every table and figure from the saved predictions (CPU)
-python src/main.py smoke          # CPU check of every stage on synthetic images (no download)
+python src/main.py analyze        # rebuild every table and figure from the saved predictions
+                                  # (CPU, about 5 min, no dataset needed)
+python src/main.py smoke          # CPU check of every stage on tiny synthetic images (no dataset needed;
+                                  # fetches the ImageNet weights once; about 1.5 h on a laptop CPU)
 ```
 
 `results/` already contains the outputs of the full study (per-run metrics in `results/runs/`, test-set

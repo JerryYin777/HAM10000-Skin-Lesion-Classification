@@ -236,12 +236,15 @@ def load_model(spec: RunSpec, device):
 
 
 def run_many(specs, ctx, force=False, verbose=True):
-    """Run a list of specs, skipping any whose result JSON already exists (resumable)."""
+    """Run a list of specs, skipping any whose result JSON already exists (resumable). A run that must save
+    its weights (spec.save_model) is only skipped when its checkpoint is present too, so a fresh clone, which
+    has the result JSONs but not the per-run weights, retrains it."""
     t0 = time.time()
     recs = []
     for s in specs:
         f = C.RUNS_DIR / f"{s.name}.json"
-        if f.exists() and not force:
+        weights_ok = not s.save_model or (C.MODEL_DIR / f"{s.name}.pt").exists()
+        if f.exists() and weights_ok and not force:
             recs.append(json.loads(f.read_text()))
             if verbose:
                 print(f"[{s.name}] cached")

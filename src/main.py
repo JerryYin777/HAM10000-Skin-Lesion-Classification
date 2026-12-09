@@ -36,14 +36,12 @@ def cmd_predict(a):
 
     import config as C
     from model import load_final, predict_images
-    from utils import download_file, list_images
+    from utils import ensure_checkpoint, list_images
 
     ckpt = Path(a.checkpoint) if a.checkpoint else C.FINAL_CKPT
-    if not ckpt.exists():
-        if a.checkpoint:
-            sys.exit(f"checkpoint not found: {ckpt}")
-        print(f"downloading the trained model to {ckpt} ...")
-        download_file(C.FINAL_CKPT_URL, ckpt)
+    if a.checkpoint and not ckpt.exists():
+        sys.exit(f"checkpoint not found: {ckpt}")
+    ckpt = ensure_checkpoint(ckpt)
     device = torch.device(a.device or ("cuda" if torch.cuda.is_available() else "cpu"))
     model, meta = load_final(ckpt, device)
     paths = list_images(a.inputs)
@@ -99,8 +97,12 @@ def cmd_build_final(a):
 
 def cmd_evaluate(a):
     import pipeline as PL
+    from utils import ensure_checkpoint
+    if a.checkpoint and not Path(a.checkpoint).exists():
+        sys.exit(f"checkpoint not found: {a.checkpoint}")
+    ckpt = Path(a.checkpoint) if a.checkpoint else ensure_checkpoint()
     ctx = PL.make_ctx(a.device)
-    PL.evaluate_final(ctx, Path(a.checkpoint) if a.checkpoint else None)
+    PL.evaluate_final(ctx, ckpt)
 
 
 def cmd_study(a):

@@ -240,6 +240,25 @@ def preprocess_image(img, img_size=224, color_constancy=False):
     return (x - mean) / std
 
 
+def ensure_checkpoint(path=None):
+    """Return the path of the final checkpoint, downloading it from the GitHub release when it is missing."""
+    import sys
+    from pathlib import Path
+    path = Path(path or C.FINAL_CKPT)
+    if path.exists():
+        return path
+    print(f"downloading the pre-trained model to {path}", flush=True)
+    print(f"  from {C.FINAL_CKPT_URL}", flush=True)
+    try:
+        download_file(C.FINAL_CKPT_URL, path)
+    except OSError as e:                      # includes urllib's URLError / HTTPError and timeouts
+        path.with_suffix(path.suffix + ".part").unlink(missing_ok=True)
+        print(f"could not download the pre-trained model: {e}", file=sys.stderr)
+        print(f"download it by hand from {C.FINAL_CKPT_URL}", file=sys.stderr)
+        sys.exit(f"into {path} (see checkpoints/README.md)")
+    return path
+
+
 def download_file(url, dest, chunk=1 << 20):
     """Download `url` to `dest` (through a .part file), printing progress; returns dest."""
     import shutil

@@ -8477,8 +8477,8 @@
   "sec_per_epoch": 1.5290528391487896,
   "img_per_s": 4520.45253793669,
   "device": "NVIDIA L4",
-  "all_runs": 80,
-  "all_gpu_minutes": 64.82376085917154
+  "all_runs": 146,
+  "all_gpu_minutes": 105.34015221595764
  },
  "baselines": {
   "majority": {

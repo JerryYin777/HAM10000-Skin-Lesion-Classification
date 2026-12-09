@@ -32,7 +32,7 @@ from PIL import Image  # noqa: E402
 
 import config as C  # noqa: E402
 from model import load_final, predict_images  # noqa: E402
-from utils import download_file, list_images  # noqa: E402
+from utils import ensure_checkpoint, list_images  # noqa: E402
 
 SAMPLES = REPO / "demo" / "samples"
 OUT = REPO / "results" / "demo"
@@ -40,10 +40,7 @@ INK, MUTED, GOOD, BAD, BAR = "#1F2937", "#6B7280", "#1B7F4C", "#B42318", "#2F6DB
 
 
 def get_model(device):
-    if not C.FINAL_CKPT.exists():
-        print(f"downloading the pre-trained model to {C.FINAL_CKPT.relative_to(REPO)} ...")
-        download_file(C.FINAL_CKPT_URL, C.FINAL_CKPT)
-    return load_final(C.FINAL_CKPT, device)
+    return load_final(ensure_checkpoint(C.FINAL_CKPT), device)
 
 
 def figure(df, paths, probs, classes, path):

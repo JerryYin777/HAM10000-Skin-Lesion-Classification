@@ -11,7 +11,9 @@ input           each image resized once to 144x144 (252x252 for 224 px runs), ra
 augmentation    random horizontal/vertical flip, random transpose (all 8 dihedral views), brightness and
                 contrast jitter in [0.9, 1.1]
 optimizer       AdamW, weight decay 1e-4, batch size 256 (last partial batch dropped)
-schedule        one-cycle learning rate, max lr 3e-3, 16 epochs (chosen by a 3 x 3 grid search on the
+schedule        torch OneCycleLR with its defaults (30% warm-up from max/25, cosine annealing to max/25e4,
+                AdamW beta1 cycled 0.95 -> 0.85 -> 0.95), stepped every batch;
+                max lr 3e-3, 16 epochs (chosen by a 3 x 3 grid search on the
                 baseline's validation set: lr in {3e-4, 1e-3, 3e-3} x epochs in {8, 12, 16}, 2 seeds each)
 model selection the epoch with the best validation balanced multi-class accuracy (BMA) is kept
 precision       bf16 autocast on Ampere+ GPUs (fp16 + GradScaler on older GPUs), classifier head in fp32

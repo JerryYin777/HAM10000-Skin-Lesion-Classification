@@ -33,7 +33,13 @@ def stage(name, fn, *a, **kw):
         return None
     finally:
         C.RESULTS.mkdir(parents=True, exist_ok=True)
-        (C.RESULTS / "stage_status.json").write_text(json.dumps(STATUS, indent=1))
+        f = C.RESULTS / "stage_status.json"
+        try:
+            merged = json.loads(f.read_text()) if f.exists() else {}
+        except ValueError:
+            merged = {}
+        merged.update(STATUS)
+        f.write_text(json.dumps(merged, indent=1))
         print(f"----- {name}: {'ok' if STATUS[name]['ok'] else 'FAILED'} in {time.time()-t0:.0f}s", flush=True)
 
 
