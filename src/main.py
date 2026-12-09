@@ -66,6 +66,14 @@ def cmd_predict(a):
     return df
 
 
+def _require_prepared():
+    """Exit with a hint when the image caches built by `prepare` are missing."""
+    import config as C
+    if not any(C.CACHE_DIR.glob("ham_raw_*.npy")):
+        sys.exit(f"the dataset is not prepared (no image caches in {C.CACHE_DIR}): "
+                 "run `python src/main.py prepare` first (downloads about 3 GB)")
+
+
 def cmd_prepare(a):
     import pipeline as PL
     PL.stage("env", PL.env_info)
@@ -77,6 +85,7 @@ def cmd_train(a):
     import config as C
     import pipeline as PL
     from train import run_many, spec_from_code
+    _require_prepared()
     hp = dict(lr=a.lr or C.TUNED["lr"], epochs=a.epochs or C.TUNED["epochs"])
     ctx = PL.make_ctx(a.device)
     spec = spec_from_code(a.config, a.seed, group="cli", prefix=f"cli{a.img_size}", lr=hp["lr"],
@@ -89,6 +98,7 @@ def cmd_train(a):
 
 def cmd_build_final(a):
     import pipeline as PL
+    _require_prepared()
     PL.env_info()
     ctx = PL.make_ctx(a.device)
     PL.build_final(ctx)
@@ -100,6 +110,7 @@ def cmd_evaluate(a):
     from utils import ensure_checkpoint
     if a.checkpoint and not Path(a.checkpoint).exists():
         sys.exit(f"checkpoint not found: {a.checkpoint}")
+    _require_prepared()
     ckpt = Path(a.checkpoint) if a.checkpoint else ensure_checkpoint()
     ctx = PL.make_ctx(a.device)
     PL.evaluate_final(ctx, ckpt)

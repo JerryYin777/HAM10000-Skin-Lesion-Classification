@@ -10,3 +10,4 @@ checkpoints/*
 
 # output of `main.py predict` (the demo's outputs in results/demo/ are committed as the expected output)
 results/predictions.csv
+results/demo/custom/

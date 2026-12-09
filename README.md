@@ -35,12 +35,16 @@ Balanced accuracy (mean of 3 seeds for the factorial rows):
 | Model | Input | Internal test (1,502 images) | ISIC 2018 test (1,511 images) |
 |---|---|---|---|
 | Majority class | – | 0.143 | 0.143 |
-| Best hand-crafted baseline (color + texture features, logistic regression) | – | 0.555 | 0.504 |
+| Best hand-crafted baseline (color + texture features, logistic regression; see below) | – | 0.555 | 0.504 |
 | ResNet-18 baseline, configuration 000 | 128 px | 0.686 | 0.640 |
 | Factorial configuration selected on validation, 111 | 128 px | 0.721 | 0.694 |
 | ResNet-18 baseline, configuration 000 | 224 px | 0.682 | 0.672 |
 | Factorial configuration selected on validation, 110 | 224 px | 0.746 | 0.757 |
 | **Final released model** (below) | 224 px | **0.791** | **0.772** |
+
+The factorial and final rows are selected on the validation set only. The hand-crafted row is the best classical
+model on the internal test set, which favours that baseline (the image-feature model selected on validation scores
+0.524 / 0.481).
 
 Main effects on BMA (points, 12 runs vs 12 runs, lesion-level bootstrap):
 
@@ -50,12 +54,14 @@ Main effects on BMA (points, 12 runs vs 12 runs, lesion-level bootstrap):
 | B, metadata fusion | +0.1 (n.s.) | −0.2 (n.s.) |
 | C, color constancy | −1.5 (n.s.) | +0.2 (n.s.) |
 
-No interaction is significant at 128 px (3-way ANOVA on test BMA, all p ≥ 0.24). When the whole factorial is
-rerun at 224 px the three main effects keep their direction (A: +6.4 points), and one interaction, A × B, reaches
-p = 0.03 on the internal test set only (p = 0.74 on ISIC 2018). Pooled over both test sets, logit adjustment helps
-the rarest classes and melanoma most (dermatofibroma recall +15.5 points; the share of melanomas called nevus falls
-from 32% in 000 to 15% with A alone and 13% in 111), at the cost of precision on those classes. Metadata adds nothing on average,
-and the age field lowers melanoma recall for patients under 50. The figures are in
+No interaction is significant at 128 px (3-way ANOVA: all p ≥ 0.24 on the internal test set, all p > 0.07 on
+ISIC 2018). When the whole factorial is rerun at 224 px the three main effects keep their direction (A: +6.4
+points), and one interaction, A × B, reaches p = 0.03 on the internal test set only (p = 0.74 on ISIC 2018).
+Pooled over both test sets, logit adjustment helps the rarest classes and melanoma most (dermatofibroma recall
++15.5 points; the share of melanomas called nevus falls from 32% in 000 to 15% with A alone and 13% in 111), at
+the cost of precision on those classes. Metadata adds nothing on average, and the age field lowers melanoma
+recall for patients under 50 (in all three sets of models, significantly in one).
+The figures are in
 [`results/figures/`](results/figures), e.g. `main_ablation.png`, `main_effects.png`, `fb_gain_vs_frequency.png`.
 
 **Final model.** Because the class-prior correction is what matters, the released model is simpler than any
@@ -64,8 +70,8 @@ softmax outputs are averaged, the log training prior is subtracted (logit adjust
 temperature fitted on the validation set calibrates the probabilities. It reaches BMA 0.791 on the internal
 test set and 0.772 on ISIC 2018, with calibration error (ECE) 0.016 and 0.032 (the released checkpoint
 re-evaluated, `results/final_eval.json`), and clears the proposal's target (BMA ≥ 0.72) on both test sets. At the
-same 224 px input it is 4.5 points above the best factorial configuration on the internal test set and 1.5 points
-above it on ISIC 2018.
+same 224 px input it is 4.5 points above the factorial configuration selected on validation (110) on the internal
+test set and 1.5 points above it on ISIC 2018.
 
 ## Repository structure
 
@@ -124,7 +130,7 @@ The script
 Other ways to run it:
 
 ```bash
-python demo/demo.py path/to/image.jpg more_images/       # your own images or folders
+python demo/demo.py path/to/image.jpg more_images/       # your own images or folders -> results/demo/custom/
 python src/main.py predict path/to/images/               # same model, writes results/predictions.csv
 jupyter notebook demo/demo.ipynb                         # notebook version
 ```
@@ -181,7 +187,8 @@ The demo and `main.py predict` download it automatically. To load it in your own
 ```python
 import sys; sys.path.insert(0, "src")
 from model import load_final, predict_images
-model, meta = load_final("checkpoints/ham10000_resnet18_224_ensemble.pt")    # CPU by default
+from utils import ensure_checkpoint                    # downloads the checkpoint if it is not there yet
+model, meta = load_final(ensure_checkpoint())          # checkpoints/ham10000_resnet18_224_ensemble.pt, CPU
 probs = predict_images(model, ["demo/samples/ISIC_0026571.jpg"], meta["img_size"])   # (1, 7), rows sum to 1
 print({c: round(float(x), 3) for c, x in zip(meta["classes"], probs[0])})   # mel 0.792, akiec 0.111, ...
 ```
@@ -217,7 +224,8 @@ python src/main.py prepare        # download HAM10000 + ISIC 2018 test (about 3 
                                   # make the lesion-grouped split and the image caches (a few minutes)
 python src/main.py build-final    # train the 3 final models, save the checkpoint, evaluate it
                                   # (about 8 min on a Colab T4, 7 of them training)
-python src/main.py evaluate       # evaluate the checkpoint (downloaded if missing) on val / test / ISIC 2018
+python src/main.py evaluate       # evaluate the checkpoint on val / test / ISIC 2018 (needs `prepare`;
+                                  # downloads the checkpoint if missing)
 python src/main.py train --config 101 --seed 0    # train one configuration of the factorial
 python src/main.py study          # the full study: EDA, baselines, tuning, 24-run factorial, E2-E5, 224 px
                                   # rerun, Grad-CAM, statistics (about 80 min on an NVIDIA L4)

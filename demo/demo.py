@@ -1,12 +1,13 @@
 """Demo: classify the sample dermoscopic images in demo/samples with the trained model.
 
-    python demo/demo.py                      # all images in demo/samples
-    python demo/demo.py path/to/img.jpg ...  # your own images or folders
+    python demo/demo.py                      # all images in demo/samples  -> results/demo/
+    python demo/demo.py path/to/img.jpg ...  # your own images or folders  -> results/demo/custom/
 
 1. loads the pre-trained model checkpoints/ham10000_resnet18_224_ensemble.pt (downloaded from the GitHub
    release on first use, 64 MB),
 2. predicts the 7 diagnoses for every image (CPU is fine, about 0.1 s per image),
-3. writes results/demo/predictions.csv, results/demo/predictions.png and results/demo/summary.txt.
+3. writes results/demo/predictions.csv, results/demo/predictions.png and results/demo/summary.txt
+   (results/demo/custom/ for your own images, so the bundled example outputs stay as they are).
 
 When demo/samples/labels.csv is present (it is for the bundled samples), the true diagnosis is shown next to
 the prediction. The samples come from the lesion-grouped TEST split, so the model never saw them in training
@@ -98,13 +99,16 @@ def main(argv):
     labels = SAMPLES / "labels.csv"
     if labels.exists():
         truth = pd.read_csv(labels).set_index("image_id")["dx"]
-        df.insert(1, "true_label", [truth.get(s, np.nan) for s in df["image"]])
+        true = [truth.get(s, np.nan) for s in df["image"]]
+        if any(isinstance(t, str) for t in true):          # only when some inputs are bundled samples
+            df.insert(1, "true_label", true)
     for k, c in enumerate(classes):
         df[f"p_{c}"] = probs[:, k].round(4)
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    df.to_csv(OUT / "predictions.csv", index=False, lineterminator="\n")
-    figure(df, paths, probs, classes, OUT / "predictions.png")
+    out = OUT / "custom" if argv else OUT
+    out.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out / "predictions.csv", index=False, lineterminator="\n")
+    figure(df, paths, probs, classes, out / "predictions.png")
     lines = [f"model: {C.FINAL_CKPT.name} ({len(model.members)} x ResNet-18, {meta['img_size']} px, "
              f"post-hoc logit adjustment, temperature {meta['temperature']:.2f})",
              f"device: {device}; {len(paths)} images in {dt:.1f} s", ""]
@@ -119,10 +123,10 @@ def main(argv):
             ext = meta["info"]["metrics"].get("ext", {})
             lines.append(f"(balanced multi-class accuracy of this model on the whole internal test set: {test['bma']:.3f}"
                          + (f"; on the external ISIC 2018 test set: {ext['bma']:.3f})" if ext else ")"))
-    rel = OUT.relative_to(REPO).as_posix()
+    rel = out.relative_to(REPO).as_posix()
     lines += ["", f"wrote {rel}/predictions.csv, {rel}/predictions.png, {rel}/summary.txt"]
     text = "\n".join(lines)
-    (OUT / "summary.txt").write_text(text + "\n", encoding="utf8", newline="\n")
+    (out / "summary.txt").write_text(text + "\n", encoding="utf8", newline="\n")
     print(text)
     return df
 
