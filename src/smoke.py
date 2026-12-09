@@ -41,10 +41,10 @@ def make_fake_data(meta_dir, C, lesions_per_class=70, ext_per_class=20, seed=0):
     les = ham.drop_duplicates("lesion_id")
     keep = les.sample(frac=1, random_state=seed).groupby("dx").head(lesions_per_class)
     ham = ham[ham.lesion_id.isin(keep.lesion_id)]
-    ham.to_csv(C.RAW_DIR / "HAM10000_metadata.csv", index=False)
+    ham.to_csv(C.RAW_DIR / "HAM10000_metadata.csv", index=False, lineterminator="\n")
     ext = pd.read_csv(meta_dir / "ISIC2018_Task3_Test_GroundTruth.csv")
     ext = ext.sample(frac=1, random_state=seed).groupby("dx").head(ext_per_class)
-    ext.to_csv(C.RAW_DIR / "ISIC2018_Task3_Test_GroundTruth.csv", index=False)
+    ext.to_csv(C.RAW_DIR / "ISIC2018_Task3_Test_GroundTruth.csv", index=False, lineterminator="\n")
     for _, r in ham.iterrows():
         _fake(rng, r, C.IMG_DIR / f"{r.image_id}.jpg", C.MASK_DIR / f"{r.image_id}_segmentation.png")
     for _, r in ext.iterrows():

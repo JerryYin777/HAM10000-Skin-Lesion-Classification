@@ -282,7 +282,7 @@ def summarize(save=True):
     recs = load_runs()
     df = runs_frame(recs)
     C.TAB_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_csv(C.TAB_DIR / "all_runs.csv", index=False)
+    df.to_csv(C.TAB_DIR / "all_runs.csv", index=False, lineterminator="\n")
     S = {}
 
     # ---------------- tuning
@@ -292,7 +292,7 @@ def summarize(save=True):
                                                  val_bma_std=("best_val_bma", "std"),
                                                  best_epoch=("best_epoch", "mean"),
                                                  n=("best_val_bma", "size")).reset_index()
-        agg.to_csv(C.TAB_DIR / "tuning.csv", index=False)
+        agg.to_csv(C.TAB_DIR / "tuning.csv", index=False, lineterminator="\n")
         best = agg.sort_values(["val_bma", "epochs"], ascending=[False, True]).iloc[0]
         S["tuning"] = dict(table=agg.to_dict("records"), chosen=dict(lr=float(best.lr), epochs=int(best.epochs)))
 
@@ -305,7 +305,7 @@ def summarize(save=True):
         S[tag] = block
         cols = [c for c in df.columns if c.startswith(("test_", "ext_", "best_val"))]
         ms = mean_std(d, ["code", "A", "B", "Cc"], cols)
-        ms.to_csv(C.TAB_DIR / f"{tag}_configs.csv", index=False)
+        ms.to_csv(C.TAB_DIR / f"{tag}_configs.csv", index=False, lineterminator="\n")
         block["configs"] = ms.to_dict("records")
         full = d["code"].nunique() == 8 and d.groupby("code").size().min() >= 2
         metrics_for_effects = ["test_bma", "test_macro_f1", "test_macro_auroc", "test_mel_sens", "test_ece",
@@ -393,7 +393,7 @@ def summarize(save=True):
                                  **{f"rec_{c}": r[f"test_rec_{c}"] for c in C.CLASSES},
                                  ext_bma=r.get("ext_bma"), val_bma=r.best_val_bma))
             t = pd.DataFrame(rows)
-            t.to_csv(C.TAB_DIR / "e2_imbalance.csv", index=False)
+            t.to_csv(C.TAB_DIR / "e2_imbalance.csv", index=False, lineterminator="\n")
             return t.to_dict("records")
         _safe(S, "e2", _e2)
 

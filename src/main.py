@@ -59,7 +59,7 @@ def cmd_predict(a):
         df[f"p_{c}"] = probs[:, k].round(4)
     out = Path(a.output) if a.output else C.RESULTS / "predictions.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(out, index=False)
+    df.to_csv(out, index=False, lineterminator="\n")
     with pd.option_context("display.width", 140, "display.max_columns", 20):
         print(df[["image", "prediction", "diagnosis", "confidence"]].to_string(index=False))
     print(f"\n{len(paths)} images in {dt:.1f}s on {device}; wrote {out}")
@@ -157,12 +157,12 @@ def cmd_smoke(a):
     PL.stage("env", PL.env_info)
     df, ex = D.load_metadata(), D.load_external()
     split, rsplit = D.make_grouped_split(df), D.make_random_split(df)
-    split.to_csv(C.RESULTS / "split.csv", index=False)
-    rsplit.to_csv(C.RESULTS / "split_random.csv", index=False)
+    split.to_csv(C.RESULTS / "split.csv", index=False, lineterminator="\n")
+    rsplit.to_csv(C.RESULTS / "split_random.csv", index=False, lineterminator="\n")
     (C.RESULTS / "split_report.json").write_text(json.dumps(dict(grouped=D.split_report(split),
                                                                  random=D.split_report(rsplit))))
     for name in ("HAM10000_metadata.csv", "ISIC2018_Task3_Test_GroundTruth.csv"):
-        pd.read_csv(C.RAW_DIR / name).to_csv(C.RESULTS / name, index=False)
+        pd.read_csv(C.RAW_DIR / name).to_csv(C.RESULTS / name, index=False, lineterminator="\n")
     D.build_caches(df, C.IMG_DIR, "ham", sizes=(144, 252), mask_dir=C.MASK_DIR, workers=4)
     D.build_caches(ex, C.TEST_IMG_DIR, "ext", sizes=(144, 252), workers=4)
     PL.stage("eda", PL.eda)
@@ -200,7 +200,7 @@ def cmd_demo_samples(a):
     for iid in pick["image_id"]:
         shutil.copy(C.IMG_DIR / f"{iid}.jpg", out / f"{iid}.jpg")
     pick[["image_id", "dx", "dx_type", "age", "sex", "localization"]].sort_values("image_id").to_csv(
-        out / "labels.csv", index=False)
+        out / "labels.csv", index=False, lineterminator="\n")
     print(f"copied {len(pick)} test images to {out}")
 
 

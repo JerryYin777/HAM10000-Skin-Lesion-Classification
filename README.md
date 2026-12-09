@@ -225,7 +225,7 @@ python src/main.py followup       # follow-up experiments: per-class gains, inpu
 python src/main.py analyze        # rebuild every table and figure from the saved predictions
                                   # (CPU, about 5 min, no dataset needed)
 python src/main.py smoke          # CPU check of every stage on tiny synthetic images (no dataset needed;
-                                  # fetches the ImageNet weights once; about 1.5 h on a laptop CPU)
+                                  # fetches the ImageNet weights once; about 80 min on a laptop CPU)
 ```
 
 `results/` already contains the outputs of the full study (per-run metrics in `results/runs/`, test-set

@@ -103,7 +103,7 @@ def main(argv):
         df[f"p_{c}"] = probs[:, k].round(4)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    df.to_csv(OUT / "predictions.csv", index=False)
+    df.to_csv(OUT / "predictions.csv", index=False, lineterminator="\n")
     figure(df, paths, probs, classes, OUT / "predictions.png")
     lines = [f"model: {C.FINAL_CKPT.name} ({len(model.members)} x ResNet-18, {meta['img_size']} px, "
              f"post-hoc logit adjustment, temperature {meta['temperature']:.2f})",
@@ -122,7 +122,7 @@ def main(argv):
     rel = OUT.relative_to(REPO).as_posix()
     lines += ["", f"wrote {rel}/predictions.csv, {rel}/predictions.png, {rel}/summary.txt"]
     text = "\n".join(lines)
-    (OUT / "summary.txt").write_text(text + "\n", encoding="utf8")
+    (OUT / "summary.txt").write_text(text + "\n", encoding="utf8", newline="\n")
     print(text)
     return df
 
