@@ -1,0 +1,101 @@
+
+===== env =====
+{
+ "python": "3.13.16",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "cpus": 8,
+ "gpu": "Tesla T4",
+ "gpu_mem_gb": 14.56317138671875,
+ "bf16": false,
+ "ram_gb": 50.99027633666992,
+ "torchvision": "0.29.1+cu130"
+}
+----- env: ok in 7s
+
+===== prepare =====
+downloaded 6 files in 47s (MB): {'HAM10000_images_part_1.zip': 1303.2, 'HAM10000_images_part_2.zip': 1338.5, 'HAM10000_metadata.csv': 0.7, 'HAM10000_segmentations_lesion_tschandl.zip': 10.3, 'ISIC2018_Task3_Test_Images.zip': 401.5, 'ISIC2018_Task3_Test_GroundTruth.csv': 0.1}
+extracted 10015 HAM images, 1511 ISIC-2018 test images, 10015 masks in 13s
+external test rows without an image in the official zip (dropped): ['ISIC_0035068']
+grouped split sizes: {'train': 7011, 'val': 1502, 'test': 1502} | lesions: {'test': 1118, 'train': 5230, 'val': 1122}
+random split: test images whose lesion is also in train = 36.6%
+  [ham] 2000/10015 images (17s)
+  [ham] 4000/10015 images (34s)
+  [ham] 6000/10015 images (50s)
+  [ham] 8000/10015 images (66s)
+  [ham] 10000/10015 images (82s)
+[ham] cached 10015 images x 6 arrays in 82s with 8 workers
+[ext] cached 1511 images x 4 arrays in 12s with 8 workers
+----- prepare: ok in 167s
+
+stages: env ok, prepare ok
+{
+ "python": "3.13.16",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "cpus": 8,
+ "gpu": "Tesla T4",
+ "gpu_mem_gb": 14.56317138671875,
+ "bf16": false,
+ "ram_gb": 50.99027633666992,
+ "torchvision": "0.29.1+cu130"
+}
+context ready on cuda | train/val/test = {'train': 7011, 'val': 1502, 'test': 1502}
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+
+  0%|          | 0.00/44.7M [00:00<?, ?B/s]
+ 37%|███▋      | 16.6M/44.7M [00:00<00:00, 174MB/s]
+ 82%|████████▏ | 36.8M/44.7M [00:00<00:00, 196MB/s]
+100%|██████████| 44.7M/44.7M [00:00<00:00, 202MB/s]
+[final224_000_s0] best ep 14 val 0.7418 | test BMA 0.6583 ext 0.6694 | 117.3s train, 943 img/s
+[final224_000_s1] best ep 15 val 0.7645 | test BMA 0.6874 ext 0.6945 | 117.8s train, 939 img/s
+[final224_000_s2] best ep 16 val 0.7446 | test BMA 0.6951 ext 0.6721 | 120.1s train, 921 img/s
+== 3 runs in 7.0 min wall-clock
+final model: T = 1.228 | val BMA 0.7963 | test BMA 0.7914 | ISIC 2018 BMA 0.7717
+wrote /content/repo/checkpoints/ham10000_resnet18_224_ensemble.pt (64.1 MB)
+[val ] n= 1502  BMA 0.7961  acc 0.7909  macro-F1 0.6811  AUROC 0.9688  mel sens 0.7261  ECE 0.0201
+[test] n= 1502  BMA 0.7914  acc 0.7909  macro-F1 0.6673  AUROC 0.9652  mel sens 0.7032  ECE 0.0156
+[ext ] n= 1511  BMA 0.7721  acc 0.7624  macro-F1 0.6899  AUROC 0.9592  mel sens 0.6725  ECE 0.0316
+/content/repo/src/main.py:195: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  pick = test.groupby("dx", group_keys=False).apply(lambda g: g.sample(min(len(g), a.per_class), random_state=0))
+copied 14 test images to /content/repo/demo/samples
+model: ham10000_resnet18_224_ensemble.pt (3 x ResNet-18, 224 px, post-hoc logit adjustment, temperature 1.23)
+device: cuda; 14 images in 0.5 s
+
+       image true_label prediction  confidence
+ISIC_0024401         nv         nv      0.9954
+ISIC_0024410        mel         nv      0.5594
+ISIC_0024517      akiec        bcc      0.5798
+ISIC_0025321       vasc       vasc      0.9456
+ISIC_0025504         df      akiec      0.6429
+ISIC_0025842        bkl      akiec      0.5198
+ISIC_0026393       vasc       vasc      1.0000
+ISIC_0026571        mel        mel      0.7915
+ISIC_0026714        bkl        bkl      0.6183
+ISIC_0026797         nv         nv      0.9944
+ISIC_0028059        bcc        bcc      0.9765
+ISIC_0028973        bcc        bcc      0.8916
+ISIC_0031918      akiec      akiec      0.5493
+ISIC_0033808         df         df      0.9206
+
+correct: 10 / 14 labelled images (71%)
+(balanced multi-class accuracy of this model on the whole internal test set: 0.791; on the external ISIC 2018 test set: 0.772)
+
+wrote results/demo/predictions.csv, results/demo/predictions.png, results/demo/summary.txt
+           image prediction               diagnosis  confidence
+ISIC_0024401.jpg         nv       Melanocytic nevus      0.9954
+ISIC_0024410.jpg         nv       Melanocytic nevus      0.5594
+ISIC_0024517.jpg        bcc    Basal cell carcinoma      0.5798
+ISIC_0025321.jpg       vasc         Vascular lesion      0.9456
+ISIC_0025504.jpg      akiec Actinic keratosis / IEC      0.6429
+ISIC_0025842.jpg      akiec Actinic keratosis / IEC      0.5198
+ISIC_0026393.jpg       vasc         Vascular lesion      1.0000
+ISIC_0026571.jpg        mel                Melanoma      0.7915
+ISIC_0026714.jpg        bkl   Benign keratosis-like      0.6183
+ISIC_0026797.jpg         nv       Melanocytic nevus      0.9944
+ISIC_0028059.jpg        bcc    Basal cell carcinoma      0.9765
+ISIC_0028973.jpg        bcc    Basal cell carcinoma      0.8916
+ISIC_0031918.jpg      akiec Actinic keratosis / IEC      0.5493
+ISIC_0033808.jpg         df          Dermatofibroma      0.9206
+
+14 images in 0.4s on cuda; wrote results/predict_cli.csv

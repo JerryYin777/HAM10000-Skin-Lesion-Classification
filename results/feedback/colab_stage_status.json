@@ -1,0 +1,30 @@
+{
+ "env": {
+  "ok": true,
+  "seconds": 6.416184425354004
+ },
+ "prepare": {
+  "ok": true,
+  "seconds": 114.51419711112976
+ },
+ "ctx": {
+  "ok": true,
+  "seconds": 0.26542210578918457
+ },
+ "fb_train": {
+  "ok": true,
+  "seconds": 540.4960768222809
+ },
+ "fb_probe": {
+  "ok": true,
+  "seconds": 76.82867217063904
+ },
+ "fb_package1": {
+  "ok": true,
+  "seconds": 0.19279885292053223
+ },
+ "fb_drop": {
+  "ok": true,
+  "seconds": 508.8345468044281
+ }
+}

@@ -1,0 +1,23 @@
+model: ham10000_resnet18_224_ensemble.pt (3 x ResNet-18, 224 px, post-hoc logit adjustment, temperature 1.23)
+device: cpu; 14 images in 3.5 s
+
+       image true_label prediction  confidence
+ISIC_0024401         nv         nv      0.9954
+ISIC_0024410        mel         nv      0.5594
+ISIC_0024517      akiec        bcc      0.5798
+ISIC_0025321       vasc       vasc      0.9456
+ISIC_0025504         df      akiec      0.6429
+ISIC_0025842        bkl      akiec      0.5198
+ISIC_0026393       vasc       vasc      1.0000
+ISIC_0026571        mel        mel      0.7915
+ISIC_0026714        bkl        bkl      0.6183
+ISIC_0026797         nv         nv      0.9944
+ISIC_0028059        bcc        bcc      0.9765
+ISIC_0028973        bcc        bcc      0.8916
+ISIC_0031918      akiec      akiec      0.5493
+ISIC_0033808         df         df      0.9206
+
+correct: 10 / 14 labelled images (71%)
+(balanced multi-class accuracy of this model on the whole internal test set: 0.791; on the external ISIC 2018 test set: 0.772)
+
+wrote results/demo/predictions.csv, results/demo/predictions.png, results/demo/summary.txt

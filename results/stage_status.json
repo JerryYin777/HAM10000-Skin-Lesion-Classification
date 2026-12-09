@@ -1,0 +1,50 @@
+{
+ "env": {
+  "ok": true,
+  "seconds": 0.0015232563018798828
+ },
+ "prepare": {
+  "ok": true,
+  "seconds": 73.40937733650208
+ },
+ "eda": {
+  "ok": true,
+  "seconds": 64.5472457408905
+ },
+ "baselines": {
+  "ok": true,
+  "seconds": 473.6743850708008
+ },
+ "ctx": {
+  "ok": true,
+  "seconds": 0.11312246322631836
+ },
+ "benchmark": {
+  "ok": true,
+  "seconds": 54.268930435180664
+ },
+ "tuning": {
+  "ok": true,
+  "seconds": 359.56273770332336
+ },
+ "core": {
+  "ok": true,
+  "seconds": 910.3486459255219
+ },
+ "package_core": {
+  "ok": true,
+  "seconds": 0.2709839344024658
+ },
+ "e4": {
+  "ok": true,
+  "seconds": 2622.018814086914
+ },
+ "interpret": {
+  "ok": true,
+  "seconds": 192.9070200920105
+ },
+ "analyze": {
+  "ok": true,
+  "seconds": 26.836549758911133
+ }
+}

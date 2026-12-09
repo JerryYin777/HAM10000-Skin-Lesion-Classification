@@ -1,0 +1,11 @@
+{
+ "main_minutes": 11.4131902774175,
+ "e2_minutes": 2.373729685942332,
+ "e3_minutes": 1.385455890496572,
+ "core_minutes": 15.172397863864898,
+ "budget_minutes_a100": 15,
+ "budget_minutes_t4": 30,
+ "budget_minutes_used": 30.0,
+ "within_budget": true,
+ "gpu": "NVIDIA L4"
+}

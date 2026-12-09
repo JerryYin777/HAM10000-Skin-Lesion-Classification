@@ -1,0 +1,15 @@
+image,true_label,prediction,diagnosis,confidence,p_akiec,p_bcc,p_bkl,p_df,p_mel,p_nv,p_vasc
+ISIC_0024401,nv,nv,Melanocytic nevus,0.9954,1e-04,1e-04,0.0005,0.0012,0.0022,0.9954,0.0005
+ISIC_0024410,mel,nv,Melanocytic nevus,0.5594,0.0049,0.0033,0.018,0.0101,0.4005,0.5594,0.0039
+ISIC_0024517,akiec,bcc,Basal cell carcinoma,0.5798,0.0608,0.5798,0.0019,0.3321,0.003,0.0136,0.0088
+ISIC_0025321,vasc,vasc,Vascular lesion,0.9456,0.0011,0.0157,0.0039,0.0109,0.0173,0.0055,0.9456
+ISIC_0025504,df,akiec,Actinic keratosis / IEC,0.6429,0.6429,0.0113,0.2392,0.0939,0.0037,0.0065,0.0024
+ISIC_0025842,bkl,akiec,Actinic keratosis / IEC,0.5198,0.5198,0.0388,0.2605,0.1287,0.0358,0.0103,0.0061
+ISIC_0026393,vasc,vasc,Vascular lesion,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+ISIC_0026571,mel,mel,Melanoma,0.7915,0.1114,0.0031,0.0202,0.0661,0.7915,0.003,0.0046
+ISIC_0026714,bkl,bkl,Benign keratosis-like,0.6183,0.0169,0.0089,0.6183,0.0174,0.2118,0.1227,0.004
+ISIC_0026797,nv,nv,Melanocytic nevus,0.9944,1e-04,1e-04,0.0025,0.0015,0.001,0.9944,0.0005
+ISIC_0028059,bcc,bcc,Basal cell carcinoma,0.9765,0.0058,0.9765,0.0008,0.006,0.0005,0.0002,0.0101
+ISIC_0028973,bcc,bcc,Basal cell carcinoma,0.8916,0.0577,0.8916,0.0099,0.0383,1e-04,0.0002,0.0023
+ISIC_0031918,akiec,akiec,Actinic keratosis / IEC,0.5493,0.5493,0.0216,0.2248,0.1713,0.0206,0.0058,0.0066
+ISIC_0033808,df,df,Dermatofibroma,0.9206,0.0004,0.0005,0.0025,0.9206,0.002,0.0731,0.001

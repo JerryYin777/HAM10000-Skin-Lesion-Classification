@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# dataset, caches and per-run checkpoints are created locally (see data/README.md, checkpoints/README.md)
+data/*
+!data/README.md
+checkpoints/*
+!checkpoints/README.md
+
+# output of `main.py predict` (the demo's outputs in results/demo/ are committed as the expected output)
+results/predictions.csv

@@ -1,0 +1,11 @@
+{
+ "python": "3.13.16",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "cpus": 12,
+ "gpu": "NVIDIA L4",
+ "gpu_mem_gb": 22.0343017578125,
+ "bf16": true,
+ "ram_gb": 52.95807647705078,
+ "torchvision": "0.29.1+cu130"
+}

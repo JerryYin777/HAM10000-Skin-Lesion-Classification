@@ -1,0 +1,19 @@
+{
+ "n_errors": 322,
+ "top_pairs": {
+  "nv->mel": 106,
+  "nv->bkl": 36,
+  "mel->nv": 29,
+  "bkl->mel": 28,
+  "nv->bcc": 14,
+  "bkl->akiec": 13,
+  "mel->bkl": 13,
+  "akiec->bcc": 12
+ },
+ "error_rate_by_dx_type": {
+  "confocal": 0.0,
+  "consensus": 0.15267175572519084,
+  "follow_up": 0.020522388059701493,
+  "histo": 0.3518742442563482
+ }
+}

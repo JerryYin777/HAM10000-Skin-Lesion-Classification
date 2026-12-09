@@ -1,0 +1,15 @@
+image_id,dx,dx_type,age,sex,localization
+ISIC_0024401,nv,follow_up,25.0,female,lower extremity
+ISIC_0024410,mel,histo,30.0,male,chest
+ISIC_0024517,akiec,histo,65.0,male,back
+ISIC_0025321,vasc,histo,85.0,male,lower extremity
+ISIC_0025504,df,histo,50.0,female,lower extremity
+ISIC_0025842,bkl,histo,60.0,female,neck
+ISIC_0026393,vasc,consensus,80.0,male,trunk
+ISIC_0026571,mel,histo,40.0,female,chest
+ISIC_0026714,bkl,histo,75.0,male,upper extremity
+ISIC_0026797,nv,follow_up,50.0,male,upper extremity
+ISIC_0028059,bcc,histo,40.0,male,back
+ISIC_0028973,bcc,histo,85.0,female,back
+ISIC_0031918,akiec,histo,65.0,male,neck
+ISIC_0033808,df,consensus,45.0,male,abdomen

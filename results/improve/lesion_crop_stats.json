@@ -1,0 +1,22 @@
+{
+ "ham": {
+  "n": 10015,
+  "seconds": 23.107640027999878,
+  "lesion_found": 0.9780329505741387,
+  "crop_side_median": 0.9222222222222223,
+  "crop_side_q10": 0.46133333333333415,
+  "crop_side_q90": 1.0,
+  "mask_coverage_median": 1.0,
+  "mask_coverage_mean": 0.9680486362087637,
+  "mask_fully_inside_share": 0.7525711432850724,
+  "mask_coverage_below_80_share": 0.04203694458312531
+ },
+ "ext": {
+  "n": 1511,
+  "seconds": 3.6350884437561035,
+  "lesion_found": 0.9794837855724685,
+  "crop_side_median": 0.9622222222222222,
+  "crop_side_q10": 0.4955555555555556,
+  "crop_side_q90": 1.0
+ }
+}

@@ -1,0 +1,371 @@
+{
+ "n_images": 10015,
+ "n_lesions": 7470,
+ "images_per_lesion": {
+  "1": 5514,
+  "2": 1423,
+  "3": 490,
+  "4": 34,
+  "5": 5,
+  "6": 4
+ },
+ "class_counts": {
+  "akiec": 327,
+  "bcc": 514,
+  "bkl": 1099,
+  "df": 115,
+  "mel": 1113,
+  "nv": 6705,
+  "vasc": 142
+ },
+ "imbalance_ratio": 58.30434782608695,
+ "majority_acc": 0.6694957563654518,
+ "missing": {
+  "age_nan": 57,
+  "sex_unknown": 57,
+  "site_unknown": 234,
+  "age_zero": 39
+ },
+ "dx_type_by_class": {
+  "confocal": {
+   "akiec": 0,
+   "bcc": 0,
+   "bkl": 69,
+   "df": 0,
+   "mel": 0,
+   "nv": 0,
+   "vasc": 0
+  },
+  "consensus": {
+   "akiec": 0,
+   "bcc": 0,
+   "bkl": 264,
+   "df": 60,
+   "mel": 0,
+   "nv": 503,
+   "vasc": 75
+  },
+  "follow_up": {
+   "akiec": 0,
+   "bcc": 0,
+   "bkl": 0,
+   "df": 0,
+   "mel": 0,
+   "nv": 3704,
+   "vasc": 0
+  },
+  "histo": {
+   "akiec": 327,
+   "bcc": 514,
+   "bkl": 766,
+   "df": 55,
+   "mel": 1113,
+   "nv": 2498,
+   "vasc": 67
+  }
+ },
+ "histo_share": 0.5332001997004493,
+ "source_by_class": {
+  "rosendahl": {
+   "akiec": 295,
+   "bcc": 296,
+   "bkl": 490,
+   "df": 30,
+   "mel": 342,
+   "nv": 803,
+   "vasc": 3
+  },
+  "vidir_modern": {
+   "akiec": 32,
+   "bcc": 211,
+   "bkl": 475,
+   "df": 51,
+   "mel": 680,
+   "nv": 1832,
+   "vasc": 82
+  },
+  "vidir_molemax": {
+   "akiec": 0,
+   "bcc": 2,
+   "bkl": 124,
+   "df": 30,
+   "mel": 24,
+   "nv": 3720,
+   "vasc": 54
+  },
+  "vienna_dias": {
+   "akiec": 0,
+   "bcc": 5,
+   "bkl": 10,
+   "df": 4,
+   "mel": 67,
+   "nv": 350,
+   "vasc": 3
+  }
+ },
+ "age_by_class": {
+  "mean": {
+   "akiec": 66.5,
+   "bcc": 66.8,
+   "bkl": 64.3,
+   "df": 53.0,
+   "mel": 60.7,
+   "nv": 46.5,
+   "vasc": 51.4
+  },
+  "50%": {
+   "akiec": 70.0,
+   "bcc": 70.0,
+   "bkl": 65.0,
+   "df": 50.0,
+   "mel": 60.0,
+   "nv": 45.0,
+   "vasc": 55.0
+  },
+  "std": {
+   "akiec": 11.5,
+   "bcc": 13.7,
+   "bkl": 14.1,
+   "df": 13.6,
+   "mel": 15.2,
+   "nv": 15.2,
+   "vasc": 21.6
+  }
+ },
+ "site_by_class": {
+  "akiec": {
+   "abdomen": 5,
+   "acral": 0,
+   "back": 29,
+   "chest": 12,
+   "ear": 3,
+   "face": 113,
+   "foot": 0,
+   "genital": 0,
+   "hand": 13,
+   "lower extremity": 65,
+   "neck": 10,
+   "scalp": 14,
+   "trunk": 1,
+   "unknown": 0,
+   "upper extremity": 62
+  },
+  "bcc": {
+   "abdomen": 18,
+   "acral": 0,
+   "back": 186,
+   "chest": 47,
+   "ear": 0,
+   "face": 101,
+   "foot": 4,
+   "genital": 0,
+   "hand": 2,
+   "lower extremity": 58,
+   "neck": 14,
+   "scalp": 19,
+   "trunk": 11,
+   "unknown": 5,
+   "upper extremity": 49
+  },
+  "bkl": {
+   "abdomen": 42,
+   "acral": 0,
+   "back": 202,
+   "chest": 74,
+   "ear": 6,
+   "face": 319,
+   "foot": 1,
+   "genital": 2,
+   "hand": 14,
+   "lower extremity": 174,
+   "neck": 31,
+   "scalp": 34,
+   "trunk": 73,
+   "unknown": 23,
+   "upper extremity": 104
+  },
+  "df": {
+   "abdomen": 4,
+   "acral": 0,
+   "back": 2,
+   "chest": 0,
+   "ear": 0,
+   "face": 0,
+   "foot": 2,
+   "genital": 1,
+   "hand": 0,
+   "lower extremity": 82,
+   "neck": 0,
+   "scalp": 0,
+   "trunk": 0,
+   "unknown": 0,
+   "upper extremity": 24
+  },
+  "mel": {
+   "abdomen": 66,
+   "acral": 0,
+   "back": 324,
+   "chest": 68,
+   "ear": 17,
+   "face": 104,
+   "foot": 28,
+   "genital": 0,
+   "hand": 1,
+   "lower extremity": 192,
+   "neck": 29,
+   "scalp": 14,
+   "trunk": 47,
+   "unknown": 10,
+   "upper extremity": 213
+  },
+  "nv": {
+   "abdomen": 860,
+   "acral": 7,
+   "back": 1427,
+   "chest": 200,
+   "ear": 30,
+   "face": 100,
+   "foot": 284,
+   "genital": 45,
+   "hand": 55,
+   "lower extremity": 1479,
+   "neck": 81,
+   "scalp": 45,
+   "trunk": 1241,
+   "unknown": 196,
+   "upper extremity": 655
+  },
+  "vasc": {
+   "abdomen": 27,
+   "acral": 0,
+   "back": 22,
+   "chest": 6,
+   "ear": 0,
+   "face": 8,
+   "foot": 0,
+   "genital": 0,
+   "hand": 5,
+   "lower extremity": 27,
+   "neck": 3,
+   "scalp": 2,
+   "trunk": 31,
+   "unknown": 0,
+   "upper extremity": 11
+  }
+ },
+ "sex_by_class": {
+  "female": {
+   "akiec": 106,
+   "bcc": 197,
+   "bkl": 463,
+   "df": 52,
+   "mel": 424,
+   "nv": 3237,
+   "vasc": 73
+  },
+  "male": {
+   "akiec": 221,
+   "bcc": 317,
+   "bkl": 626,
+   "df": 63,
+   "mel": 689,
+   "nv": 3421,
+   "vasc": 69
+  },
+  "unknown": {
+   "akiec": 0,
+   "bcc": 0,
+   "bkl": 10,
+   "df": 0,
+   "mel": 0,
+   "nv": 47,
+   "vasc": 0
+  }
+ },
+ "ext": {
+  "n_images": 1511,
+  "n_lesions": 1222,
+  "class_counts": {
+   "akiec": 43,
+   "bcc": 93,
+   "bkl": 217,
+   "df": 44,
+   "mel": 171,
+   "nv": 908,
+   "vasc": 35
+  },
+  "source": {
+   "vidir_molemax": 495,
+   "vidir_modern": 414,
+   "external": 316,
+   "rosendahl": 267,
+   "vienna_dias": 19
+  },
+  "age_nan": 281,
+  "site_unknown": 334,
+  "lesion_overlap_with_ham": 0
+ },
+ "site_probe": {
+  "raw": {
+   "bacc": 0.7786638665093946,
+   "std": 0.011168752594591057
+  },
+  "raw_mean_rgb_by_source": {
+   "R": {
+    "rosendahl": 0.7422999739646912,
+    "vidir_modern": 0.6935999989509583,
+    "vidir_molemax": 0.8366000056266785,
+    "vienna_dias": 0.7504000067710876
+   },
+   "G": {
+    "rosendahl": 0.59170001745224,
+    "vidir_modern": 0.5641999840736389,
+    "vidir_molemax": 0.5048999786376953,
+    "vienna_dias": 0.5440999865531921
+   },
+   "B": {
+    "rosendahl": 0.6040999889373779,
+    "vidir_modern": 0.6079999804496765,
+    "vidir_molemax": 0.5210999846458435,
+    "vienna_dias": 0.555899977684021
+   }
+  },
+  "cc": {
+   "bacc": 0.6209226615618555,
+   "std": 0.010890055995343017
+  },
+  "cc_mean_rgb_by_source": {
+   "R": {
+    "rosendahl": 0.6640999913215637,
+    "vidir_modern": 0.6398000121116638,
+    "vidir_molemax": 0.6434000134468079,
+    "vienna_dias": 0.6398000121116638
+   },
+   "G": {
+    "rosendahl": 0.6396999955177307,
+    "vidir_modern": 0.614300012588501,
+    "vidir_molemax": 0.6060000061988831,
+    "vienna_dias": 0.6115000247955322
+   },
+   "B": {
+    "rosendahl": 0.6306999921798706,
+    "vidir_modern": 0.6093000173568726,
+    "vidir_molemax": 0.6011999845504761,
+    "vienna_dias": 0.5927000045776367
+   }
+  },
+  "chance": 0.25
+ },
+ "global_mean_rgb": {
+  "raw": [
+   0.7634999752044678,
+   0.5461000204086304,
+   0.5705000162124634
+  ],
+  "cc": [
+   0.6467000246047974,
+   0.616599977016449,
+   0.6101999878883362
+  ]
+ }
+}

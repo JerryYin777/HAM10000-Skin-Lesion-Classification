@@ -1,0 +1,17 @@
+# Python 3.10-3.13. Tested with the versions in the comments (CPU laptop: Python 3.12; GPU: Colab, Python 3.13 + CUDA).
+# For a CUDA build of PyTorch follow https://pytorch.org/get-started/locally/ first, then install the rest.
+torch>=2.1            # 2.14.1
+torchvision>=0.16     # 0.29.1
+numpy>=1.24           # 2.5.4
+pandas>=2.0           # 3.0.6
+scipy>=1.10           # 1.18.1
+scikit-learn>=1.3     # 1.9.1
+Pillow>=10.0          # 12.3.0
+matplotlib>=3.7       # 3.11.2
+# needed only for the full study (baselines, ANOVA, hand-crafted features), not for the demo
+scikit-image>=0.21    # 0.26.0
+statsmodels>=0.14     # 0.15.0
+lightgbm>=4.0         # 4.7.0
+psutil>=5.9
+# optional: run demo/demo.ipynb
+jupyter
